@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Veathathiri Maharishi - Marks Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #111;
+            color: white;
+            border: none;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eeeeee;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .created {
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>VEATHATHIRI MAHARISHI</h1>
+
+    <h2>Student Marks Portal</h2>
+
+    <select id="studentClass">
+        <option value="">Select Class</option>
+        <option value="10th">10th</option>
+        <option value="12th">12th</option>
+    </select>
+
+    <input type="text" id="studentName"
+           placeholder="Enter Student Name">
+
+    <input type="text" id="studentDOB"
+           placeholder="Enter DOB (DD/MM/YYYY)"
+           maxlength="10">
+
+    <button onclick="showMarks()">View Marks</button>
+
+    <div id="result"></div>
+
+    <div class="created">
+        Created by <b>Prasath</b>
+    </div>
+
+</div>
+
+<script>
+
+const students = [
+
+    {
+        class: "10th",
+        name: "Arun",
+        dob: "12/05/2010",
+        tamil: 85,
+        english: 90,
+        maths: 95,
+        science: 88,
+        social: 92
+    },
+
+    {
+        class: "10th",
+        name: "Bala",
+        dob: "20/08/2010",
+        tamil: 78,
+        english: 82,
+        maths: 89,
+        science: 84,
+        social: 80
+    },
+
+    {
+        class: "12th",
+        name: "Karthik",
+        dob: "15/03/2008",
+        tamil: 90,
+        english: 88,
+        maths: 96,
+        physics: 91,
+        chemistry: 94
+    }
+
+];
+
+function showMarks() {
+
+    let studentClass =
+        document.getElementById("studentClass").value;
+
+    let name =
+        document.getElementById("studentName").value.trim();
+
+    let dob =
+        document.getElementById("studentDOB").value.trim();
+
+    let student = students.find(function(s) {
+
+        return s.class === studentClass &&
+               s.name.toLowerCase() === name.toLowerCase() &&
+               s.dob === dob;
+
+    });
+
+    if (!student) {
+
+        document.getElementById("result").innerHTML =
+        "<b>Student not found ❌</b>";
+
+        return;
+    }
+
+    let total = 0;
+    let subjects = 0;
+    let marksHTML = "";
+
+    for (let key in student) {
+
+        if (typeof student[key] === "number") {
+
+            total += student[key];
+            subjects++;
+
+            marksHTML +=
+            "<p><b>" +
+            key.toUpperCase() +
+            ":</b> " +
+            student[key] +
+            "</p>";
+        }
+    }
+
+    let percentage = total / subjects;
+
+    document.getElementById("result").innerHTML =
+
+        "<h3>Student Result</h3>" +
+
+        "<p><b>Name:</b> " + student.name + "</p>" +
+
+        "<p><b>Class:</b> " + student.class + "</p>" +
+
+        "<hr>" +
+
+        marksHTML +
+
+        "<hr>" +
+
+        "<p><b>Total:</b> " + total + "</p>" +
+
+        "<p><b>Percentage:</b> " +
+        percentage.toFixed(2) +
+        "%</p>";
+}
+
+</script>
+
+</body>
+</html>  

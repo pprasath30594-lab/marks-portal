@@ -138,4 +138,207 @@ th{
 <input
     type="text"
     id="dob"
+    placeholder="DD/MM/YYYY"
+    maxlength="10"
+    inputmode="numeric"
+>
+
+<button onclick="showResult()">
+    View Mid Term Result
+</button>
+
+
+<div class="result" id="result">
+
+<h2>Mid Term Result</h2>
+
+<div class="student-info">
+
+<p>
+<b>Name:</b>
+<span id="studentName"></span>
+</p>
+
+<p>
+<b>Date of Birth:</b>
+<span id="studentDob"></span>
+</p>
+
+<p>
+<b>Class:</b>
+12th
+</p>
+
+</div>
+
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Marks</th>
+</tr>
+
+<tr>
+<td>Physics</td>
+<td id="physics"></td>
+</tr>
+
+<tr>
+<td>Maths</td>
+<td id="maths"></td>
+</tr>
+
+<tr>
+<td>Chemistry</td>
+<td id="chemistry"></td>
+</tr>
+
+<tr>
+<td>Tamil</td>
+<td id="tamil"></td>
+</tr>
+
+<tr>
+<td>Computer Science</td>
+<td id="cs"></td>
+</tr>
+
+<tr>
+<td>English</td>
+<td id="english"></td>
+</tr>
+
+</table>
+
+</div>
+
+
+<div class="footer">
+
+Created by Prasath<br>
+Maharishi
+
+</div>
+
+</div>
+
+
+<script>
+
+const students = {
+
+    "Sanjay": {
+        dob: "13/06/2009",
+        physics: 47,
+        maths: 32,
+        chemistry: 47,
+        tamil: 42,
+        cs: 49,
+        english: 46
+    },
+
+    "Dinesh Kumar": {
+        dob: "21/08/2007",
+        physics: 46,
+        maths: 32,
+        chemistry: 47,
+        tamil: 44,
+        cs: 48,
+        english: 45
+    },
+
+    "Harish": {
+        dob: "14/05/2010",
+        physics: 41,
+        maths: 38,
+        chemistry: 44,
+        tamil: 46,
+        cs: 43,
+        english: 40
+    },
+
+    "Yashwanth": {
+        dob: "14/05/2010",
+        physics: 45,
+        maths: 35,
+        chemistry: 42,
+        tamil: 44,
+        cs: 48,
+        english: 41
+    }
+
+};
+
+
+function showResult(){
+
+    let name =
+        document.getElementById("name").value.trim();
+
+    let dob =
+        document.getElementById("dob").value.trim();
+
+    let student = students[name];
+
+
+    if(name === "" || dob === ""){
+
+        alert("Please enter Student Name and DOB");
+
+        return;
+    }
+
+
+    if(!student){
+
+        alert("Student details not found");
+
+        return;
+    }
+
+
+    if(dob !== student.dob){
+
+        alert("Incorrect Date of Birth");
+
+        return;
+    }
+
+
+    document.getElementById("studentName").innerText =
+        name;
+
+    document.getElementById("studentDob").innerText =
+        student.dob;
+
+
+    document.getElementById("physics").innerText =
+        student.physics;
+
+    document.getElementById("maths").innerText =
+        student.maths;
+
+    document.getElementById("chemistry").innerText =
+        student.chemistry;
+
+    document.getElementById("tamil").innerText =
+        student.tamil;
+
+    document.getElementById("cs").innerText =
+        student.cs;
+
+    document.getElementById("english").innerText =
+        student.english;
+
+
+    document.getElementById("result").style.display =
+        "block";
+
+}
+
+</script>
+
+</body>
+</html>
    
